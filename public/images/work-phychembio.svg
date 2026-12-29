@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="pcb-bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A101D"/>
+      <stop offset="55%" stop-color="#111A2E"/>
+      <stop offset="100%" stop-color="#070B14"/>
+    </linearGradient>
+    <radialGradient id="pcb-glow" cx="25%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#5EB8FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#5EB8FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#pcb-bg)"/>
+  <rect width="1600" height="900" fill="url(#pcb-glow)"/>
+
+  <!-- Subtle molecular / orbital geometry -->
+  <g opacity="0.16" stroke="#5EB8FF" stroke-width="1.2">
+    <ellipse cx="1320" cy="240" rx="170" ry="62" transform="rotate(-24 1320 240)"/>
+    <ellipse cx="1320" cy="240" rx="170" ry="62" transform="rotate(36 1320 240)"/>
+    <ellipse cx="1320" cy="240" rx="170" ry="62" transform="rotate(96 1320 240)"/>
+    <circle cx="1320" cy="240" r="14" fill="#5EB8FF"/>
+  </g>
+
+  <!-- Main Web Platform Frame -->
+  <g filter="drop-shadow(0 38px 65px rgba(0,0,0,0.65))">
+    <rect x="110" y="92" width="1180" height="716" rx="22" fill="#131C30" stroke="#F5F4F0" stroke-opacity="0.14" stroke-width="1.5"/>
+    <rect x="110" y="92" width="1180" height="48" rx="22" fill="#19243D"/>
+    <rect x="110" y="120" width="1180" height="20" fill="#19243D"/>
+    <circle cx="144" cy="116" r="6" fill="#5EB8FF" fill-opacity="0.7"/>
+    <circle cx="166" cy="116" r="6" fill="#F5F4F0" fill-opacity="0.22"/>
+    <circle cx="188" cy="116" r="6" fill="#F5F4F0" fill-opacity="0.22"/>
+    <rect x="480" y="104" width="440" height="24" rx="12" fill="#0B1120" stroke="#F5F4F0" stroke-opacity="0.08"/>
+    <text x="700" y="120" text-anchor="middle" fill="#C7D7F2" font-family="ui-monospace, monospace" font-size="12" letter-spacing="0.06em">phychembiotutors.com</text>
+
+    <!-- Light academic UI canvas -->
+    <rect x="132" y="152" width="1136" height="634" rx="14" fill="#F8FAFD"/>
+
+    <!-- Top Nav inside frame -->
+    <text x="180" y="204" fill="#0E1B36" font-family="system-ui, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.02em">PHYCHEMBIO TUTORS</text>
+    <text x="820" y="202" fill="#4B5B78" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Find a Tutor</text>
+    <text x="926" y="202" fill="#4B5B78" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Subjects</text>
+    <text x="1010" y="202" fill="#4B5B78" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Exam Prep</text>
+    <rect x="1105" y="182" width="118" height="34" rx="17" fill="#0E1B36"/>
+    <text x="1164" y="203" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Apply Now</text>
+    <line x1="180" y1="230" x2="1223" y2="230" stroke="#0E1B36" stroke-opacity="0.08"/>
+
+    <!-- Hero inside frame -->
+    <rect x="180" y="264" width="232" height="28" rx="14" fill="#E6F1FF"/>
+    <text x="296" y="282" text-anchor="middle" fill="#1D5DB0" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="0.1em">UK EDUCATIONAL AGENCY</text>
+    <text x="180" y="346" fill="#0E1B36" font-family="system-ui, sans-serif" font-size="46" font-weight="700" letter-spacing="-0.03em">Structured Tutoring for</text>
+    <text x="180" y="402" fill="#1D5DB0" font-family="Georgia, serif" font-size="48" font-style="italic">Sciences &amp; Exam Readiness.</text>
+    <text x="180" y="448" fill="#4B5B78" font-family="system-ui, sans-serif" font-size="16">Find dedicated subject tutors across Physics, Chemistry, Biology, and core secondary</text>
+    <text x="180" y="474" fill="#4B5B78" font-family="system-ui, sans-serif" font-size="16">subjects—with clear guidance from application through examination preparation.</text>
+
+    <!-- Subject Pillars -->
+    <rect x="180" y="518" width="332" height="224" rx="16" fill="#FFFFFF" stroke="#0E1B36" stroke-opacity="0.09"/>
+    <circle cx="222" cy="560" r="18" fill="#E6F1FF"/>
+    <text x="222" y="565" text-anchor="middle" fill="#1D5DB0" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Ph</text>
+    <text x="206" y="614" fill="#0E1B36" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Physics Tutoring</text>
+    <text x="206" y="646" fill="#5A6984" font-family="system-ui, sans-serif" font-size="14">Mechanics, electricity, waves, and</text>
+    <text x="206" y="668" fill="#5A6984" font-family="system-ui, sans-serif" font-size="14">structured quantitative exam practice.</text>
+    <text x="206" y="716" fill="#1D5DB0" font-family="ui-monospace, monospace" font-size="12" font-weight="600">GCSE · IGCSE · A-Level</text>
+
+    <rect x="536" y="518" width="332" height="224" rx="16" fill="#FFFFFF" stroke="#0E1B36" stroke-opacity="0.09"/>
+    <circle cx="578" cy="560" r="18" fill="#E8F7F2"/>
+    <text x="578" y="565" text-anchor="middle" fill="#127A5C" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Ch</text>
+    <text x="562" y="614" fill="#0E1B36" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Chemistry Tutoring</text>
+    <text x="562" y="646" fill="#5A6984" font-family="system-ui, sans-serif" font-size="14">Organic, inorganic, and physical</text>
+    <text x="562" y="668" fill="#5A6984" font-family="system-ui, sans-serif" font-size="14">chemistry taught with step clarity.</text>
+    <text x="562" y="716" fill="#127A5C" font-family="ui-monospace, monospace" font-size="12" font-weight="600">GCSE · IGCSE · A-Level</text>
+
+    <rect x="892" y="518" width="332" height="224" rx="16" fill="#0E1B36"/>
+    <circle cx="934" cy="560" r="18" fill="#5EB8FF" fill-opacity="0.2"/>
+    <text x="934" y="565" text-anchor="middle" fill="#5EB8FF" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Bi</text>
+    <text x="918" y="614" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Biology &amp; Exam Prep</text>
+    <text x="918" y="646" fill="#B5C5E0" font-family="system-ui, sans-serif" font-size="14">Cell biology, genetics, physiology,</text>
+    <text x="918" y="668" fill="#B5C5E0" font-family="system-ui, sans-serif" font-size="14">and examiner-style revision drills.</text>
+    <text x="918" y="716" fill="#5EB8FF" font-family="ui-monospace, monospace" font-size="12" font-weight="600">Guided Matching &amp; Applications</text>
+  </g>
+
+  <!-- Floating Tutor Application Card -->
+  <g transform="translate(1150, 260)" filter="drop-shadow(0 22px 44px rgba(0,0,0,0.55))">
+    <rect width="340" height="228" rx="18" fill="#0F172A" stroke="#5EB8FF" stroke-opacity="0.4" stroke-width="1.5"/>
+    <text x="28" y="42" fill="#5EB8FF" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.14em">APPLICATION WORKFLOW</text>
+    <text x="28" y="78" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Two Clear Pathways</text>
+    <rect x="28" y="100" width="284" height="44" rx="10" fill="#1E293B"/>
+    <circle cx="52" cy="122" r="6" fill="#5EB8FF"/>
+    <text x="72" y="127" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Students &amp; Parents — Find a Tutor</text>
+    <rect x="28" y="156" width="284" height="44" rx="10" fill="#1E293B"/>
+    <circle cx="52" cy="178" r="6" fill="#D8F768"/>
+    <text x="72" y="183" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Educators — Apply to Teach</text>
+  </g>
+</svg>
