@@ -123,7 +123,7 @@ export function HomeHero() {
 
           <h1
             data-hero="headline"
-            className="m-0 text-balance font-display text-[clamp(44px,11.5vw,70px)] font-semibold leading-[1.01] tracking-[-0.04em] text-alabaster opacity-0 drop-shadow-[0_4px_28px_rgba(8,9,13,0.9)] sm:text-[clamp(54px,7.6vw,102px)] sm:tracking-[-0.045em]"
+            className="m-0 text-balance font-display text-[clamp(45px,12vw,72px)] font-semibold leading-[0.99] tracking-[-0.075em] text-alabaster opacity-0 drop-shadow-[0_4px_28px_rgba(8,9,13,0.9)] sm:text-[clamp(52px,8.1vw,108px)] sm:tracking-[-0.085em]"
           >
             We turn your ideas
             <br />

@@ -506,7 +506,7 @@ export function FooterMonolithFinale() {
           <div
             data-echo-1
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex items-baseline justify-between font-display text-[clamp(4.2rem,17.5vw,16rem)] font-bold leading-[0.86] tracking-[-0.04em] text-transparent"
+            className="pointer-events-none absolute inset-0 flex items-baseline justify-between font-display text-[clamp(4.2rem,18.2vw,16.8rem)] font-bold leading-[0.84] tracking-[-0.07em] text-transparent"
             style={{ WebkitTextStroke: "1.5px rgba(197, 255, 101, 0.42)" }}
           >
             {LETTERS.map((ch, idx) => (
@@ -518,7 +518,7 @@ export function FooterMonolithFinale() {
           <div
             data-echo-2
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex items-baseline justify-between font-display text-[clamp(4.2rem,17.5vw,16rem)] font-bold leading-[0.86] tracking-[-0.04em] text-transparent"
+            className="pointer-events-none absolute inset-0 flex items-baseline justify-between font-display text-[clamp(4.2rem,18.2vw,16.8rem)] font-bold leading-[0.84] tracking-[-0.07em] text-transparent"
             style={{ WebkitTextStroke: "1px rgba(244, 243, 240, 0.22)" }}
           >
             {LETTERS.map((ch, idx) => (
@@ -527,7 +527,7 @@ export function FooterMonolithFinale() {
           </div>
 
           {/* Foreground Interactive 3D Letters */}
-          <div className="relative flex items-baseline justify-between font-display text-[clamp(4.2rem,17.5vw,16rem)] font-bold leading-[0.86] tracking-[-0.04em]">
+          <div className="relative flex items-baseline justify-between font-display text-[clamp(4.2rem,18.2vw,16.8rem)] font-bold leading-[0.84] tracking-[-0.07em]">
             {LETTERS.map((ch, idx) => {
               const isDot = ch === ".";
               return (

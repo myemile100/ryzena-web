@@ -1,22 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans, DM_Mono } from "next/font/google";
+import { Manrope, DM_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { SITE_CONFIG } from "@/data/site";
 
-const bricolage = Bricolage_Grotesque({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-bricolage",
-  weight: ["500", "600", "700", "800"],
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-manrope",
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -105,7 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en" className={`${bricolage.variable} ${jakarta.variable} ${dmMono.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${dmMono.variable}`}>
       <body className="min-h-screen bg-obsidian text-alabaster antialiased selection:bg-[#c5ff65]/30 selection:text-[#f4f3f0]">
         <a href="#main-content" className="skip-link">
           Skip to main content
