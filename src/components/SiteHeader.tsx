@@ -35,37 +35,59 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Crisp dissolve close — intentionally no curtain exit animation
+  // Exact mirror-opposite of the two-stage curtain entrance animation
   const closeMenu = useCallback(() => {
     if (!menuOpen && !isMountedOverlay) return;
     if (isAnimatingRef.current) return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const overlay = overlayRef.current;
+    const stage1 = curtainStageOneRef.current;
+    const stage2 = curtainStageTwoRef.current;
+    const links = navLinksRef.current.filter(Boolean);
+    const meta = metaPanelRef.current;
 
     setMenuOpen(false);
     document.body.style.overflow = "";
 
-    if (!overlay || prefersReduced) {
+    if (!overlay || !stage1 || !stage2 || prefersReduced) {
       setIsMountedOverlay(false);
       triggerRef.current?.focus();
       return;
     }
 
     isAnimatingRef.current = true;
-    gsap.killTweensOf([overlay, curtainStageOneRef.current, curtainStageTwoRef.current, ...navLinksRef.current, metaPanelRef.current]);
+    gsap.killTweensOf([overlay, stage1, stage2, ...links, meta]);
 
-    gsap.to(overlay, {
-      opacity: 0,
-      scale: 0.99,
-      duration: 0.25,
-      ease: "power2.in",
+    const exitTl = gsap.timeline({
       onComplete: () => {
         setIsMountedOverlay(false);
         isAnimatingRef.current = false;
         triggerRef.current?.focus();
       },
     });
+
+    if (meta) {
+      exitTl.to(meta, { y: 20, opacity: 0, duration: 0.24, ease: "power2.in" }, 0);
+    }
+
+    if (links.length > 0) {
+      exitTl.to(
+        links,
+        {
+          y: 36,
+          opacity: 0,
+          duration: 0.28,
+          stagger: { each: 0.04, from: "end" },
+          ease: "power3.in",
+        },
+        0.02
+      );
+    }
+
+    exitTl
+      .to(stage2, { yPercent: -100, duration: 0.42, ease: "power4.inOut" }, "-=0.1")
+      .to(stage1, { yPercent: -100, duration: 0.38, ease: "power4.inOut" }, "-=0.22");
   }, [menuOpen, isMountedOverlay]);
 
   const openMenu = useCallback(() => {
@@ -105,9 +127,9 @@ export function SiteHeader() {
       },
     });
 
-    gsap.set(overlay, { opacity: 1, scale: 1 });
+    gsap.set(overlay, { opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0% round 0px)" });
     gsap.set([stage1, stage2], { yPercent: -100 });
-    gsap.set(links, { y: 36, opacity: 0 });
+    gsap.set(links, { x: 0, y: 36, opacity: 0 });
     if (meta) gsap.set(meta, { y: 20, opacity: 0 });
 
     tl.to(stage1, { yPercent: 0, duration: 0.38, ease: "power4.inOut" })

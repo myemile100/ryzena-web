@@ -27,11 +27,7 @@ const MANIFESTO_LINES = [
 
 export function CinematicScrollChapter() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const trackViewportRef = useRef<HTMLDivElement | null>(null);
-  const trackRef = useRef<HTMLDivElement | null>(null);
-
   const [progress, setProgress] = useState(0);
-  const [maxPanPx, setMaxPanPx] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -39,17 +35,6 @@ export function CinematicScrollChapter() {
     setReducedMotion(mq.matches);
     const onMqChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener("change", onMqChange);
-
-    const measureTrack = () => {
-      const vp = trackViewportRef.current;
-      const track = trackRef.current;
-      if (!vp || !track) return;
-      const overflow = Math.max(0, track.scrollWidth - vp.clientWidth);
-      setMaxPanPx(overflow);
-    };
-
-    measureTrack();
-    window.addEventListener("resize", measureTrack);
 
     let rafId = 0;
     let targetP = 0;
@@ -69,8 +54,7 @@ export function CinematicScrollChapter() {
 
     const tick = () => {
       computeScrollTarget();
-      // Smooth, even cinematic damping (symmetric forward & reverse)
-      currentP += (targetP - currentP) * 0.085;
+      currentP += (targetP - currentP) * 0.095;
       if (Math.abs(targetP - currentP) < 0.00025) {
         currentP = targetP;
       }
@@ -84,7 +68,6 @@ export function CinematicScrollChapter() {
 
     return () => {
       mq.removeEventListener("change", onMqChange);
-      window.removeEventListener("resize", measureTrack);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
@@ -95,18 +78,17 @@ export function CinematicScrollChapter() {
       <section className="border-t border-alabaster/[0.08] bg-obsidian py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-cobalt">
-            Ryzena // Craft Reel
+            Ryzena // Spotlight
           </p>
           <h2 className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.05em] text-alabaster sm:text-6xl">
-            We don&apos;t build templates.{" "}
-            <span className="text-cobalt">We engineer digital presence that converts.</span>
+            Complex tech, <span className="text-cobalt">made simple.</span>
           </h2>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {PROJECTS.map((project) => (
               <Link
                 key={project.slug}
                 href={`/works/${project.slug}`}
-                className="group overflow-hidden rounded-xl border border-alabaster/10 bg-surface"
+                className="group overflow-hidden rounded-2xl border border-alabaster/10 bg-surface"
               >
                 <div className="aspect-[16/10] overflow-hidden">
                   <img
@@ -115,13 +97,14 @@ export function CinematicScrollChapter() {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="p-4">
-                  <p className="font-display text-base font-semibold text-alabaster">
-                    {project.title}
-                  </p>
-                  <p className="mt-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-stone">
+                <div className="p-6">
+                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-cobalt">
                     {project.category}
                   </p>
+                  <p className="mt-1 font-display text-2xl font-semibold text-alabaster">
+                    {project.title}
+                  </p>
+                  <p className="mt-2 text-sm text-stone">{project.tagline}</p>
                 </div>
               </Link>
             ))}
@@ -131,41 +114,37 @@ export function CinematicScrollChapter() {
     );
   }
 
-  // Act 1: Aperture Reveal (0.00 -> 0.22) — symmetric smoothstep so forward & reverse feel identical
-  const act1In = smoothstep(rangeProgress(progress, 0.01, 0.14));
-  const act1Out = smoothstep(rangeProgress(progress, 0.16, 0.22));
+  // Act 1: Aperture Reveal (0.00 -> 0.17)
+  const act1In = smoothstep(rangeProgress(progress, 0.0, 0.1));
+  const act1Out = smoothstep(rangeProgress(progress, 0.12, 0.18));
   const act1Opacity = clamp(1 - act1Out);
 
   const splitOffset = (1 - act1In) * 12 + act1Out * 12;
   const insetY = Math.max(0, 30 * (1 - act1In));
   const insetX = Math.max(0, 24 * (1 - act1In));
 
-  // Act 2: Constant-speed 1:1 Horizontal Filmstrip (0.21 -> 0.80)
-  // Calm dwell at start (0.21-0.28) and at end (0.70-0.75) so neither forward nor reverse scrolling ever rushes
-  const act2In = smoothstep(rangeProgress(progress, 0.21, 0.27));
-  const act2Pan = rangeProgress(progress, 0.28, 0.7);
-  const act2Out = smoothstep(rangeProgress(progress, 0.74, 0.8));
-  const act2Opacity = clamp(act2In * (1 - act2Out));
+  // Act 2: Full-Bleed 3D Stacked Card Peel (0.16 -> 0.80)
+  // 4 projects evenly spaced across 0.18 -> 0.76 (3 transitions between 4 cards)
+  const deckIn = smoothstep(rangeProgress(progress, 0.15, 0.21));
+  const deckOut = smoothstep(rangeProgress(progress, 0.77, 0.83));
+  const deckOpacity = clamp(deckIn * (1 - deckOut));
 
-  const translatePx = -(act2Pan * maxPanPx);
-  const ghostTextX = -4 + act2Pan * 14;
-  const activeProjectIdx = Math.min(
-    PROJECTS.length - 1,
-    Math.floor(act2Pan * PROJECTS.length)
-  );
+  // Continuous card position: 0.0 = Card 1, 1.0 = Card 2, 2.0 = Card 3, 3.0 = Card 4
+  const deckPhase = rangeProgress(progress, 0.22, 0.74) * (PROJECTS.length - 1);
+  const activeProjectIdx = Math.min(PROJECTS.length - 1, Math.round(deckPhase));
 
-  // Act 3: Editorial Focus-Pull Manifesto (0.79 -> 1.00) with calm hold at the end before un-pinning
-  const act3In = smoothstep(rangeProgress(progress, 0.79, 0.86));
+  // Act 3: Focus-Pull Editorial Manifesto (0.81 -> 1.00)
+  const act3In = smoothstep(rangeProgress(progress, 0.81, 0.88));
   const act3Scale = 0.96 + act3In * 0.04;
 
   const activeChapter =
-    progress < 0.22
+    progress < 0.17
       ? "01 / 03 · APERTURE"
-      : progress < 0.78
-      ? `02 / 03 · FILMSTRIP (${String(activeProjectIdx + 1).padStart(2, "0")}/${String(
+      : progress < 0.8
+      ? `02 / 03 · SPOTLIGHT (${String(activeProjectIdx + 1).padStart(2, "0")}/${String(
           PROJECTS.length
         ).padStart(2, "0")})`
-      : "03 / 03 · MANIFESTO";
+      : "03 / 03 · OUR PROMISE";
 
   const pctDisplay = String(Math.round(progress * 100)).padStart(2, "0");
 
@@ -173,7 +152,7 @@ export function CinematicScrollChapter() {
     <section
       ref={containerRef}
       aria-label="Ryzena Cinematic Showcase"
-      className="relative h-[440vh] bg-[#06070a] sm:h-[560vh]"
+      className="relative h-[460vh] bg-[#06070a] sm:h-[580vh]"
     >
       {/* Sticky Full-Viewport Cinema Stage */}
       <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden px-5 py-24 sm:px-10 sm:py-28">
@@ -182,9 +161,9 @@ export function CinematicScrollChapter() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            background: `radial-gradient(circle at ${22 + progress * 58}% ${
-              35 + Math.sin(progress * Math.PI) * 25
-            }%, rgba(197, 255, 101, 0.11) 0%, rgba(6, 7, 10, 0) 54%)`,
+            background: `radial-gradient(circle at ${24 + progress * 52}% ${
+              36 + Math.sin(progress * Math.PI) * 22
+            }%, rgba(197, 255, 101, 0.1) 0%, rgba(6, 7, 10, 0) 56%)`,
           }}
         />
 
@@ -262,75 +241,112 @@ export function CinematicScrollChapter() {
             </div>
           </div>
 
-          {/* ACT 2: Exact-Measured Horizontal Widescreen Filmstrip */}
+          {/* ACT 2: Full-Bleed 3D Stacked Card Peel (Zero Edge Clipping) */}
           <div
-            ref={trackViewportRef}
-            className="absolute inset-0 flex flex-col justify-center overflow-hidden"
+            className="absolute inset-0 flex items-center justify-center"
             style={{
-              opacity: act2Opacity,
-              pointerEvents: act2Opacity > 0.35 ? "auto" : "none",
-              visibility: act2Opacity > 0.01 ? "visible" : "hidden",
+              opacity: deckOpacity,
+              pointerEvents: deckOpacity > 0.35 ? "auto" : "none",
+              visibility: deckOpacity > 0.01 ? "visible" : "hidden",
+              perspective: "1400px",
             }}
           >
-            {/* Counter-scrolling Ghost Marquee Behind Cards */}
-            <p
-              aria-hidden="true"
-              className="pointer-events-none select-none whitespace-nowrap font-display text-[11vw] font-bold leading-none tracking-[-0.06em] text-alabaster/[0.035]"
-              style={{ transform: `translate3d(${ghostTextX}%, 0, 0)` }}
-            >
-              WEBSITES · BRANDING · APPS · GROWTH
-            </p>
+            <div className="relative h-[58vh] w-full max-w-6xl sm:h-[66vh]">
+              {PROJECTS.map((project, idx) => {
+                // rel < 0: card hasn't entered yet (waiting below)
+                // rel === 0: card is front-and-center in full spotlight
+                // rel > 0: card is peeling back into 3D stack behind the next card
+                const rel = deckPhase - idx;
 
-            {/* Horizontal Sliding Filmstrip — Exact pixel pan from first card to last card */}
-            <div
-              ref={trackRef}
-              className="relative -mt-10 flex w-max items-stretch gap-6 pr-6 sm:-mt-16 sm:gap-8 sm:pr-10"
-              style={{
-                transform: `translate3d(${translatePx}px, 0, 0)`,
-                willChange: "transform",
-              }}
-            >
-              {PROJECTS.map((project, index) => (
-                <Link
-                  key={project.slug}
-                  href={`/works/${project.slug}`}
-                  className="group relative w-[82vw] shrink-0 overflow-hidden rounded-2xl border border-alabaster/12 bg-obsidian/90 transition-colors hover:border-cobalt/60 sm:w-[54vw] lg:w-[40vw]"
-                >
-                  <div className="aspect-[16/10] w-full overflow-hidden">
+                // Smooth entry from below when rel goes -1 -> 0
+                const enterT = idx === 0 ? 1 : smoothstep(clamp(rel + 1, 0, 1));
+                // Smooth 3D peel-back when rel goes 0 -> 1.5
+                const exitT = smoothstep(clamp(rel, 0, 1.35) / 1.35);
+
+                const translateY = idx === 0 ? -exitT * 9 : (1 - enterT) * 108 - exitT * 9;
+                const scale = (idx === 0 ? 1 : 0.93 + enterT * 0.07) - exitT * 0.12;
+                const rotateX = exitT * 7;
+                const cardOpacity =
+                  idx === 0
+                    ? clamp(1 - exitT * 0.72, 0.18, 1)
+                    : clamp(enterT * (1 - exitT * 0.72), 0, 1);
+
+                // Subtle image zoom while active
+                const imgScale = 1.08 - enterT * 0.08 + exitT * 0.05;
+                const isFront = activeProjectIdx === idx;
+
+                return (
+                  <article
+                    key={project.slug}
+                    className="absolute inset-0 overflow-hidden rounded-3xl border border-alabaster/15 bg-obsidian shadow-[0_30px_90px_rgba(0,0,0,0.75)] will-change-transform"
+                    style={{
+                      zIndex: idx + 1,
+                      transform: `translate3d(0, ${translateY}%, 0) scale(${scale}) rotateX(${rotateX}deg)`,
+                      opacity: cardOpacity,
+                      pointerEvents: isFront ? "auto" : "none",
+                      transformOrigin: "50% 0%",
+                    }}
+                  >
+                    {/* Full-bleed Project Visual */}
                     <img
                       src={project.heroImage}
                       alt={project.heroImageAlt}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover will-change-transform"
+                      style={{ transform: `scale(${imgScale})` }}
                     />
-                  </div>
-                  <div className="flex items-end justify-between gap-4 p-5 sm:p-6">
-                    <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-cobalt">
-                        0{index + 1} / {project.category}
-                      </span>
-                      <h3 className="mt-1.5 font-display text-xl font-semibold tracking-tight text-alabaster sm:text-2xl">
-                        {project.title}
-                      </h3>
-                    </div>
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-alabaster/15 text-alabaster transition-colors group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-obsidian">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
 
-            {/* Subtle Filmstrip Progress Bar */}
-            <div className="mt-6 flex items-center justify-between gap-4">
-              <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-alabaster/10">
-                <div
-                  className="h-full rounded-full bg-cobalt"
-                  style={{ width: `${Math.max(8, Math.round(act2Pan * 100))}%` }}
-                />
+                    {/* Deep Editorial Readability Scrim */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050609] via-[#050609]/55 to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050609]/80 via-transparent to-transparent" />
+
+                    {/* Top-Left Index Badge */}
+                    <div className="absolute top-5 left-5 flex items-center gap-2.5 rounded-full border border-alabaster/15 bg-obsidian/70 px-3.5 py-1.5 backdrop-blur-md sm:top-7 sm:left-7">
+                      <span className="font-mono-tech text-[10px] text-cobalt">
+                        0{idx + 1} / 0{PROJECTS.length}
+                      </span>
+                      <span className="text-alabaster/25">·</span>
+                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-alabaster/85">
+                        {project.category}
+                      </span>
+                    </div>
+
+                    {/* Bottom Full-Width Editorial Overlay */}
+                    <div className="absolute inset-x-0 bottom-0 flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-end sm:p-10">
+                      <div className="max-w-2xl">
+                        <h3 className="font-display text-3xl font-semibold leading-[1.02] tracking-[-0.045em] text-alabaster sm:text-5xl">
+                          {project.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-alabaster/80 sm:text-base">
+                          {project.tagline}
+                        </p>
+                      </div>
+
+                      <Link
+                        href={`/works/${project.slug}`}
+                        className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-cobalt px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-obsidian transition-transform duration-300 hover:scale-105 sm:self-end"
+                      >
+                        View Case Study
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+
+              {/* Vertical Chapter Stepper Indicators (Right Edge) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 -right-5 hidden -translate-y-1/2 flex-col gap-2.5 xl:flex"
+              >
+                {PROJECTS.map((p, i) => (
+                  <span
+                    key={p.slug}
+                    className={`w-1 rounded-full transition-all duration-300 ${
+                      activeProjectIdx === i ? "h-8 bg-cobalt" : "h-2 bg-alabaster/20"
+                    }`}
+                  />
+                ))}
               </div>
-              <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-stone">
-                {String(activeProjectIdx + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")} PROJECTS
-              </span>
             </div>
           </div>
 
@@ -350,7 +366,7 @@ export function CinematicScrollChapter() {
 
             <div className="mt-6 max-w-4xl space-y-2 sm:space-y-3">
               {MANIFESTO_LINES.map((line, i) => {
-                const lineStart = 0.81 + i * 0.035;
+                const lineStart = 0.83 + i * 0.035;
                 const lit = smoothstep(rangeProgress(progress, lineStart, lineStart + 0.06));
                 return (
                   <p
@@ -372,7 +388,7 @@ export function CinematicScrollChapter() {
             <div
               className="mt-10 flex flex-wrap items-center justify-center gap-4"
               style={{
-                opacity: smoothstep(rangeProgress(progress, 0.88, 0.94)),
+                opacity: smoothstep(rangeProgress(progress, 0.9, 0.96)),
               }}
             >
               <Link
