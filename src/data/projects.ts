@@ -183,8 +183,6 @@ export const PROJECTS: CaseStudy[] = [
     heroImage: "/images/work-vintage-man-house.svg",
     heroImageAlt: "Vintage Man House chess and educational competitions website showcase",
     accentColor: "#E5A952",
-    liveUrl: "https://vintagemanhouse.com.ng",
-    liveUrlLabel: "vintagemanhouse.com.ng",
     context:
       "Vintage Man House is an educational services agency dedicated to nurturing analytical thinking and healthy intellectual competition among students through structured programmes including chess, Scrabble, and school competitions.",
     clientType: "Educational Services Agency",
@@ -237,7 +235,7 @@ export const PROJECTS: CaseStudy[] = [
       "Accessible navigation and high-contrast typography",
     ],
     outcomeAndStatus:
-      "Live educational agency web presence at vintagemanhouse.com.ng, presenting the organization's chess, Scrabble, and school competition programmes with clarity and professionalism.",
+      "Educational agency web presence designed and built to present the organization's chess, Scrabble, and school competition programmes with clarity and professionalism.",
     lessonsAndInsights: [
       "School administrators prioritize trustworthiness and clear programme structure over flashy visual gimmicks.",
       "Speaking clearly to both institutional decision-makers and parents requires disciplined section pacing.",
@@ -255,8 +253,6 @@ export const PROJECTS: CaseStudy[] = [
     heroImage: "/images/work-phychembio.svg",
     heroImageAlt: "Phychembio Tutors UK educational tutoring website presentation",
     accentColor: "#5EB8FF",
-    liveUrl: "https://phychembiotutors.com",
-    liveUrlLabel: "phychembiotutors.com",
     context:
       "Phychembio Tutors is a UK-based educational agency helping students find tutors across subjects—with deep focus in core sciences (Physics, Chemistry, and Biology)—and prepare systematically for secondary and exam milestones.",
     clientType: "UK-Based Educational Tutoring Agency",
@@ -310,7 +306,7 @@ export const PROJECTS: CaseStudy[] = [
       "Responsive grid system tested across common UK mobile and desktop viewports",
     ],
     outcomeAndStatus:
-      "Live UK educational agency website at phychembiotutors.com, enabling prospective students, families, and tutors to explore subjects, prepare for exams, and submit applications.",
+      "UK educational agency website designed and built to help prospective students, families, and tutors explore subjects, prepare for exams, and submit applications.",
     lessonsAndInsights: [
       "In academic services, clarity around how the first session or application works dramatically lowers hesitation.",
       "Separating student/parent pathways from tutor application pathways keeps navigation uncluttered.",
