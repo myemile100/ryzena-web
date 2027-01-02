@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
+  <g transform="translate(32 34) rotate(-20)">
+    <rect x="-15" y="-11" width="24" height="24" rx="5" stroke="#08090D" stroke-width="3.2"/>
+    <rect x="-7" y="-18" width="24" height="24" rx="5" stroke="#4B7A00" stroke-opacity="0.75" stroke-width="3.2"/>
+  </g>
+  <text
+    x="74"
+    y="46"
+    fill="#08090D"
+    font-family="Manrope, system-ui, -apple-system, sans-serif"
+    font-size="42"
+    font-weight="800"
+    letter-spacing="-2.2"
+  >ryzena</text>
+</svg>

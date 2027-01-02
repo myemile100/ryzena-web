@@ -184,22 +184,22 @@ export default function HomePage() {
         </section>
       </ScrollThemeBand>
 
-      {/* 5. Services — Fluid Acid-Lime Water-Drop Fill Section */}
-      <FluidDropSection id="services">
+      {/* 5. Services — Soft Frosted Light Glassmorphism Water-Drop Section */}
+      <FluidDropSection id="services" tone="glass">
         <section className="py-28 sm:py-36">
           <div className="mx-auto max-w-7xl px-6 sm:px-10">
             <div className="flex flex-col justify-between gap-6 pb-14 sm:flex-row sm:items-end">
               <div>
-                <p className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.18em] text-obsidian/70">
+                <p className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.18em] text-[#3c5a00]">
                   03 / What We Do
                 </p>
                 <h2 className="mt-4 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.055em] text-obsidian sm:text-5xl">
-                  How we can <span className="text-obsidian/55">help you.</span>
+                  How we can <span className="text-obsidian/45">help you.</span>
                 </h2>
               </div>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.15em] text-obsidian transition-opacity hover:opacity-70"
+                className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.15em] text-obsidian transition-colors hover:text-[#3c5a00]"
               >
                 All Services
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

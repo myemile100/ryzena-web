@@ -7,14 +7,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 interface FluidDropSectionProps {
   children: React.ReactNode;
   id?: string;
-  tone?: "lime" | "white";
+  tone?: "lime" | "white" | "glass";
 }
 
 /**
- * Fluid liquid water-drop fill transition ("lime" #c5ff65 or "white" #f4f3f0):
+ * Fluid liquid water-drop fill transition ("lime" #c5ff65, "white" #f4f3f0, or "glass" dark frosted obsidian):
  * - When entering viewport: a luminous liquid droplet falls from the top edge,
  *   impacts with expanding concentric fluid ripples, and floods the entire section
- *   in a smooth radial liquid wave—then reveals dark-ink typography cleanly.
+ *   in a smooth radial liquid wave—then reveals typography cleanly.
  */
 export function FluidDropSection({
   children,
@@ -29,6 +29,7 @@ export function FluidDropSection({
   const contentRef = useRef<HTMLDivElement | null>(null);
 
   const isWhite = tone === "white";
+  const isGlass = tone === "glass";
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -204,14 +205,30 @@ export function FluidDropSection({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 will-change-[clip-path]"
         style={{
-          background: isWhite
+          background: isGlass
+            ? "radial-gradient(ellipse 85% 68% at 50% 12%, #c9e194 0%, #b5d27b 52%, #a2c267 100%)"
+            : isWhite
             ? "radial-gradient(ellipse 90% 70% at 50% 10%, #ffffff 0%, #f4f3f0 52%, #e9e8e3 100%)"
             : "radial-gradient(ellipse 90% 70% at 50% 10%, #d8ff8f 0%, #c5ff65 48%, #b3f24b 100%)",
         }}
-      />
+      >
+        {isGlass && (
+          <div
+            className="absolute inset-0 bg-white/12 backdrop-blur-[20px]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(8,9,13,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(8,9,13,0.045) 1px, transparent 1px)",
+              backgroundSize: "64px 64px",
+            }}
+          />
+        )}
+      </div>
 
-      {/* Foreground Content — High-Contrast Dark Ink on Lime or White */}
-      <div ref={contentRef} className="relative z-10 text-obsidian will-change-[opacity,transform]">
+      {/* Foreground Content */}
+      <div
+        ref={contentRef}
+        className="relative z-10 text-obsidian will-change-[opacity,transform]"
+      >
         {children}
       </div>
     </div>
