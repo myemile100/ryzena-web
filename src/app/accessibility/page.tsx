@@ -40,8 +40,8 @@ export default function AccessibilityPage() {
             <h2 className="font-display text-xl font-bold text-alabaster">Feedback</h2>
             <p>
               If you encounter any accessibility barrier on this site, please email{" "}
-              <a href={`mailto:${SITE_CONFIG.email}`} className="text-cobalt-bright underline">
-                {SITE_CONFIG.email}
+              <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="text-cobalt-bright underline">
+                {SITE_CONFIG.supportEmail}
               </a>{" "}
               and we will address it promptly.
             </p>

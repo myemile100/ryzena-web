@@ -180,6 +180,12 @@ export function SiteFooter() {
                   {SITE_CONFIG.email}
                 </a>
                 <a
+                  href={`mailto:${SITE_CONFIG.supportEmail}`}
+                  className="block text-stone transition-colors hover:text-cobalt"
+                >
+                  {SITE_CONFIG.supportEmail}
+                </a>
+                <a
                   href={SITE_CONFIG.phoneHref}
                   className="block text-stone transition-colors hover:text-alabaster"
                 >

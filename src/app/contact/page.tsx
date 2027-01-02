@@ -33,13 +33,25 @@ export default function ContactPage() {
             <div className="space-y-5 border-t border-alabaster/[0.08] pt-8 text-sm">
               <div>
                 <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-muted">
-                  Direct Email
+                  Project Enquiries
                 </p>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
                   className="mt-1 block text-base text-alabaster transition-colors hover:text-cobalt"
                 >
                   {SITE_CONFIG.email}
+                </a>
+              </div>
+
+              <div>
+                <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-muted">
+                  Support &amp; Complaints
+                </p>
+                <a
+                  href={`mailto:${SITE_CONFIG.supportEmail}`}
+                  className="mt-1 block text-base text-alabaster transition-colors hover:text-cobalt"
+                >
+                  {SITE_CONFIG.supportEmail}
                 </a>
               </div>
 

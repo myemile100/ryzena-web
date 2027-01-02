@@ -42,8 +42,8 @@ export default function CookiesPage() {
               If privacy-first analytics (such as Plausible or Umami) are enabled on this domain,
               they measure aggregate page views and conversion interactions without storing
               cross-site personal identifiers. Questions? Email{" "}
-              <a href={`mailto:${SITE_CONFIG.email}`} className="text-cobalt-bright underline">
-                {SITE_CONFIG.email}
+              <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="text-cobalt-bright underline">
+                {SITE_CONFIG.supportEmail}
               </a>
               .
             </p>

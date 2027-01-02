@@ -7,14 +7,39 @@ import { SERVICES } from "@/data/services";
 import { trackEvent } from "@/lib/analytics";
 
 const PROJECT_TYPES = [
-  "New Website",
+  "Business Website",
+  "Online Store (E-commerce)",
+  "School / Education Platform",
   "Website Redesign",
-  "Brand Identity & Visual System",
-  "WordPress Platform",
-  "Web Application / UI/UX",
-  "Creative Technology / Interactive Experience",
-  "Ongoing Studio Support",
+  "Logo & Brand Identity",
+  "Custom Web App / Portal",
+  "Landing Page / Campaign Site",
+  "Not Sure Yet — Help Me Decide",
 ];
+
+const ENQUIRY_SERVICE_OPTIONS = [
+  { id: "business-website", label: "Business Website" },
+  { id: "online-store", label: "Online Store (E-commerce)" },
+  { id: "logo-branding", label: "Logo & Branding" },
+  { id: "website-redesign", label: "Website Redesign" },
+  { id: "landing-page", label: "Landing Page" },
+  { id: "school-booking-portal", label: "School / Booking Portal" },
+  { id: "custom-web-app", label: "Web App / Custom Features" },
+  { id: "wordpress-website", label: "WordPress Website" },
+  { id: "seo-speed", label: "SEO & Speed Setup" },
+  { id: "not-sure", label: "Not Sure Yet" },
+];
+
+const SERVICE_SLUG_MAP: Record<string, string> = {
+  "brand-identity-graphic-design": "Logo & Branding",
+  "website-design": "Business Website",
+  "website-development": "Web App / Custom Features",
+  "wordpress-development": "WordPress Website",
+  "ui-ux-design": "Business Website",
+  "website-redesign": "Website Redesign",
+  "creative-web-technology": "Web App / Custom Features",
+  "digital-strategy": "SEO & Speed Setup",
+};
 
 const BUDGET_RANGES = [
   "To be discussed after scope review",
@@ -53,7 +78,7 @@ export function ProjectEnquiryForm() {
     email: "",
     company: "",
     website: "",
-    projectType: "New Website",
+    projectType: "Business Website",
     services: [] as string[],
     description: "",
     targetAudience: "",
@@ -70,12 +95,14 @@ export function ProjectEnquiryForm() {
     const serviceParam = searchParams.get("service");
     const projectParam = searchParams.get("project");
     if (serviceParam) {
-      const matched = SERVICES.find((s) => s.slug === serviceParam);
-      if (matched) {
+      const mappedLabel =
+        SERVICE_SLUG_MAP[serviceParam] ||
+        SERVICES.find((s) => s.slug === serviceParam)?.shortTitle;
+      if (mappedLabel) {
         setForm((prev) =>
-          prev.services.includes(matched.title)
+          prev.services.includes(mappedLabel)
             ? prev
-            : { ...prev, services: [...prev.services, matched.title] }
+            : { ...prev, services: [...prev.services, mappedLabel] }
         );
       }
     }
@@ -166,6 +193,8 @@ export function ProjectEnquiryForm() {
 
   const inputBase =
     "mt-2 w-full border-b border-alabaster/15 bg-transparent px-0 py-3 text-sm text-alabaster placeholder:text-muted focus:border-cobalt focus:outline-none transition-colors";
+  const textareaBase =
+    "mt-2.5 w-full resize-none rounded-xl border border-alabaster/15 bg-alabaster/[0.03] px-4 py-3.5 text-sm leading-relaxed text-alabaster placeholder:text-muted focus:border-cobalt focus:bg-alabaster/[0.05] focus:outline-none transition-colors";
 
   return (
     <form
@@ -321,25 +350,25 @@ export function ProjectEnquiryForm() {
 
           <fieldset>
             <legend className="text-sm font-medium text-alabaster">
-              Services Required <span className="text-cobalt-bright">*</span>
+              What do you need help with? <span className="text-cobalt-bright">*</span>
             </legend>
             <div className="mt-3 flex flex-wrap gap-2.5">
-              {SERVICES.map((service) => {
-                const selected = form.services.includes(service.title);
+              {ENQUIRY_SERVICE_OPTIONS.map((option) => {
+                const selected = form.services.includes(option.label);
                 return (
                   <button
-                    key={service.slug}
+                    key={option.id}
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => toggleService(service.title)}
-                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all ${
+                    onClick={() => toggleService(option.label)}
+                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt/50 ${
                       selected
-                        ? "border-cobalt bg-cobalt text-obsidian font-semibold"
-                        : "border-alabaster/15 bg-obsidian text-alabaster/80 hover:border-alabaster/40"
+                        ? "border-cobalt/70 bg-cobalt/15 text-cobalt shadow-[0_0_20px_rgba(197,255,101,0.12)]"
+                        : "border-alabaster/15 bg-alabaster/[0.02] text-alabaster/75 hover:border-alabaster/35 hover:text-alabaster"
                     }`}
                   >
                     {selected && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
-                    {service.shortTitle}
+                    {option.label}
                   </button>
                 );
               })}
@@ -366,7 +395,7 @@ export function ProjectEnquiryForm() {
               }}
               placeholder="Tell us what you are building, what needs to change, or the core problem you want to solve..."
               aria-invalid={Boolean(fieldErrors.description)}
-              className={inputBase}
+              className={textareaBase}
             />
             {fieldErrors.description && (
               <p className="mt-1.5 text-xs text-rose-400" role="alert">

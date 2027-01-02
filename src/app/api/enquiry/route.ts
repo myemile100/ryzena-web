@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { extractClientIp } from "@/lib/analytics/parse";
+import { sendEnquiryNotification } from "@/lib/email/notify";
 
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>;
@@ -71,5 +72,23 @@ export async function POST(request: NextRequest) {
   }
 
   const referenceId = `RYZ-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+
+  // Fire automatic email notification to hello@ryzena.online (non-blocking if unconfigured)
+  await sendEnquiryNotification({
+    referenceId,
+    fullName: fullName.slice(0, 160),
+    email: email.slice(0, 160),
+    company: String(body.company || "").trim().slice(0, 160) || null,
+    website: String(body.website || "").trim().slice(0, 256) || null,
+    projectType: String(body.projectType || "").trim().slice(0, 120) || null,
+    services,
+    budgetRange: String(body.budgetRange || "").trim().slice(0, 120) || null,
+    timeline: String(body.timeline || "").trim().slice(0, 120) || null,
+    description: description.slice(0, 4000),
+    targetAudience: String(body.targetAudience || "").trim().slice(0, 500) || null,
+    goals: String(body.goals || "").trim().slice(0, 1000) || null,
+    referralSource: String(body.referralSource || "").trim().slice(0, 120) || null,
+  });
+
   return NextResponse.json({ ok: true, referenceId }, { status: 201 });
 }

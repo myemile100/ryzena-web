@@ -6,6 +6,7 @@ export const SITE_CONFIG = {
     "Ryzena helps founders, schools, and growing businesses build professional brands, fast websites, WordPress sites, and custom web apps—explained in plain English from start to launch.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://ryzena.online",
   email: "hello@ryzena.online",
+  supportEmail: "support@ryzena.online",
   phone: "08160924820",
   phoneHref: "tel:08160924820",
   whatsappUrl: "https://wa.me/2348160924820",

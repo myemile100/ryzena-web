@@ -52,8 +52,8 @@ export default function PrivacyPage() {
             <p>
               You may request access to, correction of, or deletion of your personal information at
               any time by emailing{" "}
-              <a href={`mailto:${SITE_CONFIG.email}`} className="text-cobalt-bright underline">
-                {SITE_CONFIG.email}
+              <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="text-cobalt-bright underline">
+                {SITE_CONFIG.supportEmail}
               </a>
               .
             </p>
